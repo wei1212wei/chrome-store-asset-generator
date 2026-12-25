@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google-site-verification" content="NJHihOPoxhMgjlM20nKs-5L0byli69e051ekLOflWjM" />
+  <title>Free Chrome Web Store Asset &amp; Icon Generator (16/32/48/128px ZIP + 1280×800 &amp; Promo Tiles)</title>
+  <meta name="description" content="Free 100% browser-local Chrome Web Store image generator: resize any logo into 16/32/48/128px PNG icons (1-click ZIP + manifest.json snippet) and build opaque 1280×800 screenshots, 440×280 small promo tiles & 1400×560 marquee tiles with zero alpha-channel rejections." />
+  <link rel="canonical" href="https://wei1212wei.github.io/chrome-store-asset-generator/" />
+  <meta property="og:title" content="Free Chrome Web Store Asset &amp; Icon Generator (Zero Uploads)" />
+  <meta property="og:description" content="Generate 16/32/48/128px Chrome extension icons in 1 ZIP plus opaque 1280×800 screenshots & 440×280 / 1400×560 promo tiles locally in your browser." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://wei1212wei.github.io/chrome-store-asset-generator/" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Chrome Web Store Asset & Icon Generator",
+    "url": "https://wei1212wei.github.io/chrome-store-asset-generator/",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Any",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+  <style>
+    :root { --bg:#0b1120; --surface:#111827; --card:#1e293b; --ink:#f8fafc; --muted:#94a3b8; --border:#334155; --accent:#14b8a6; --amber:#f59e0b; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Inter",sans-serif; background:var(--bg); color:var(--ink); line-height:1.55; }
+    .topbar { background:#020617; border-bottom:1px solid #1e293b; padding:10px 16px; font-size:13px; }
+    .topbar-inner { max-width:1220px; margin:0 auto; display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px 16px; align-items:center; }
+    .topbar a { color:#cbd5e1; text-decoration:none; font-weight:600; margin-right:12px; }
+    .topbar a:hover, .topbar a.active { color:#5eead4; }
+    .wrap { max-width:1220px; margin:0 auto; padding:24px 16px 60px; }
+    .badge { display:inline-block; background:#134e4a; color:#5eead4; border:1px solid #0f766e; font-size:12px; font-weight:700; padding:3px 10px; border-radius:999px; margin-bottom:10px; }
+    h1 { margin:0 0 8px; font-size:clamp(24px,3.5vw,33px); letter-spacing:-0.02em; }
+    .sub { margin:0 0 18px; color:var(--muted); max-width:860px; font-size:15px; }
+    .tabs { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:16px; }
+    .tab-btn { background:var(--surface); color:#cbd5e1; border:1px solid var(--border); padding:9px 16px; border-radius:10px; font-weight:700; font-size:14px; cursor:pointer; font-family:inherit; }
+    .tab-btn.active { background:var(--accent); color:#042f2e; border-color:var(--accent); }
+    .grid { display:grid; grid-template-columns:400px 1fr; gap:20px; align-items:start; }
+    @media (max-width:960px) { .grid { grid-template-columns:1fr; } }
+    .panel { background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:18px 20px; margin-bottom:16px; }
+    .panel h2 { margin:0 0 10px; font-size:15.5px; color:#5eead4; }
+    label.f { display:block; font-size:12px; font-weight:700; color:#cbd5e1; margin-top:10px; }
+    input[type="text"], input[type="color"], input[type="range"], select { width:100%; margin-top:4px; }
+    input[type="text"], select { padding:8px 10px; background:#0f172a; color:#f8fafc; border:1px solid var(--border); border-radius:8px; font-size:13.5px; font-family:inherit; }
+    .row2 { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+    .icon-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-bottom:14px; }
+    @media (max-width:600px) { .icon-grid { grid-template-columns:repeat(2,1fr); } }
+    .icon-card { background:#0f172a; border:1px solid #1e293b; border-radius:12px; padding:12px; text-align:center; display:flex; flex-direction:column; align-items:center; justify-content:space-between; gap:8px; }
+    .icon-card canvas { background:repeating-conic-gradient(#1e293b 0% 25%, #0f172a 0% 50%) 50% / 12px 12px; border-radius:8px; border:1px solid #334155; }
+    pre.code { margin:0; background:#020617; border:1px solid #1e293b; border-radius:10px; padding:12px; overflow-x:auto; font-size:12.5px; color:#e2e8f0; }
+    .canvas-stage { background:#020617; border:1px solid #1e293b; border-radius:12px; padding:12px; text-align:center; }
+    .canvas-stage canvas { max-width:100%; height:auto; border-radius:8px; border:1px solid #334155; }
+    .btn-row { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; gap:6px; padding:9px 14px; border-radius:9px; border:1px solid transparent; font-size:13px; font-weight:800; cursor:pointer; text-decoration:none; font-family:inherit; }
+    .btn-teal { background:var(--accent); color:#042f2e; }
+    .btn-amber { background:var(--amber); color:#0f172a; }
+    .btn-outline { background:#0f172a; color:#e2e8f0; border-color:var(--border); }
+    .cta { background:linear-gradient(135deg,#0f172a 0%,#134e4a 100%); border:2px solid var(--amber); border-radius:14px; padding:18px 20px; margin-top:16px; }
+    .cta h3 { margin:0 0 6px; color:#fde68a; font-size:16px; }
+    .cta p { margin:0 0 12px; color:#e2e8f0; font-size:13.5px; }
+    .hidden { display:none !important; }
+    footer { margin-top:32px; padding-top:14px; border-top:1px solid #1e293b; color:var(--muted); font-size:12.5px; display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px; }
+    footer a { color:#5eead4; text-decoration:none; }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="topbar-inner">
+      <strong>LocalFirst Indie Studio · Complete Chrome Web Store Launch Suite</strong>
+      <nav>
+        <a href="https://wei1212wei.github.io/?lang=en">🏠 All 22 Free Tools</a>
+        <a href="https://wei1212wei.github.io/chrome-mv3-manifest-checker/">🔍 1. MV3 Checker</a>
+        <a href="https://wei1212wei.github.io/chrome-extension-privacy-generator/">📜 2. Privacy Policy</a>
+        <a href="https://wei1212wei.github.io/chrome-store-asset-generator/" class="active">🖼️ 3. Icons &amp; Promo Tiles</a>
+      </nav>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="badge">100% Browser-Local HTML5 Canvas · Zero Uploads · Exact CWS Dimensions</div>
+    <h1>Chrome Web Store Icon, 1280×800 Screenshot &amp; Promo Tile Generator</h1>
+    <p class="sub">Stop fighting Figma exports and Chrome Web Store "alpha channel not allowed" rejections. Generate exact <code>16 / 32 / 48 / 128px</code> PNG icons in 1 ZIP (plus your <code>manifest.json</code> block), or frame opaque <code>1280×800</code> screenshots and <code>440×280</code> / <code>1400×560</code> promo tiles locally.</p>
+
+    <div class="tabs">
+      <button type="button" class="tab-btn active" id="tabIcons">1. Extension Icon Set (16 / 32 / 48 / 128px ZIP)</button>
+      <button type="button" class="tab-btn" id="tabTiles">2. Store Screenshot (1280×800) &amp; Promo Tiles</button>
+    </div>
+
+    <!-- TAB 1: ICONS -->
+    <section id="panelIcons" class="grid">
+      <div class="panel">
+        <h2>Source Logo or Quick Badge</h2>
+        <label class="f">Upload Square Logo (PNG / SVG / JPG — stays local)
+          <input type="file" id="iconFile" accept="image/*" style="margin-top:6px;font-size:12.5px;" />
+        </label>
+        <label class="f">Or Quick Built-In Icon Monogram (1–3 chars)
+          <input type="text" id="iconText" value="FP" maxlength="3" />
+        </label>
+        <div class="row2">
+          <label class="f">Background Color <input type="color" id="iconBg" value="#0f766e" style="height:36px;" /></label>
+          <label class="f">Text / Accent Color <input type="color" id="iconFg" value="#ffffff" style="height:36px;" /></label>
+        </div>
+        <label class="f">Corner Radius: <strong id="radLbl" style="color:#5eead4;">22%</strong>
+          <input type="range" id="iconRadius" min="0" max="50" value="22" />
+        </label>
+        <label class="f">Manifest Icons Folder Prefix
+          <input type="text" id="folderPrefix" value="icons" />
+        </label>
+        <div class="btn-row">
+          <button type="button" class="btn btn-teal" id="dlZipBtn">📦 Download All 4 Icons + JSON (.zip)</button>
+          <button type="button" class="btn btn-outline" id="clearLogoBtn">Use Monogram</button>
+        </div>
+        <div id="zipStatus" style="font-size:12.5px;color:#5eead4;margin-top:6px;"></div>
+      </div>
+
+      <div>
+        <div class="panel">
+          <h2>Live Icon Previews (Click any size to download PNG)</h2>
+          <div class="icon-grid" id="iconGrid"></div>
+          <h2 style="margin-top:10px;">manifest.json <code>"icons"</code> Snippet</h2>
+          <pre class="code" id="manifestOut"></pre>
+          <div class="btn-row">
+            <button type="button" class="btn btn-outline" id="copyManifestBtn">📋 Copy manifest.json Block</button>
+            <span id="copyManStatus" style="font-size:12.5px;color:#5eead4;align-self:center;"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: SCREENSHOT & PROMO TILES -->
+    <section id="panelTiles" class="grid hidden">
+      <div class="panel">
+        <h2>Store Graphic Settings (Opaque 24-Bit JPEG · Zero Alpha)</h2>
+        <label class="f">Chrome Web Store Preset Size
+          <select id="tileSpec"></select>
+        </label>
+        <label class="f">Upload Raw App Screenshot (Optional — stays local)
+          <input type="file" id="shotFile" accept="image/*" style="margin-top:6px;font-size:12.5px;" />
+        </label>
+        <label class="f">Headline Text
+          <input type="text" id="tileTitle" value="1-Click Bug Packet for AI Coding Agents" />
+        </label>
+        <label class="f">Subheadline Text
+          <input type="text" id="tileSub" value="Screenshot + Console Errors + Failed APIs · 100% Local MV3" />
+        </label>
+        <div class="row2">
+          <label class="f">Gradient Start <input type="color" id="gradA" value="#0b1120" style="height:36px;" /></label>
+          <label class="f">Gradient End <input type="color" id="gradB" value="#134e4a" style="height:36px;" /></label>
+        </div>
+        <div class="btn-row">
+          <button type="button" class="btn btn-teal" id="dlTileJpgBtn">⬇️ Download Opaque JPEG (Recommended)</button>
+          <button type="button" class="btn btn-outline" id="dlTilePngBtn">Download PNG</button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2>Live Opaque Canvas Preview (<span id="dimBadge">1280 × 800</span>)</h2>
+        <div class="canvas-stage">
+          <canvas id="tileCanvas" width="1280" height="800"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <div class="cta">
+      <h3>🚀 Building a Paid Chrome MV3 Extension? Ship in One Weekend ($6.75 Kit)</h3>
+      <p>Grab our <strong>Zero-Backend Indie Shipping Kit ($6.75 w/ code LAUNCH25)</strong> — 17 MIT files including an MV3 extension boilerplate, Gumroad license key verifier with offline cache, automated CWS preflight CLI &amp; offline HTML bundler. 5/5 automated tests passing.</p>
+      <div class="btn-row" style="margin-top:0;">
+        <a class="btn btn-amber" href="https://weiwave3.gumroad.com/l/zero-backend-kit/LAUNCH25" target="_blank" rel="noopener">Zero-Backend Shipping Kit — $6.75 (25% Off)</a>
+        <a class="btn btn-outline" href="https://wei1212wei.github.io/chrome-mv3-manifest-checker/">🔍 Free MV3 Manifest Checker</a>
+        <a class="btn btn-outline" href="https://wei1212wei.github.io/chrome-extension-privacy-generator/">📜 Free CWS Privacy Policy</a>
+      </div>
+    </div>
+
+    <footer>
+      <span>100% Client-Side HTML5 Canvas &amp; Open Source (MIT) · Zero images ever leave your device.</span>
+      <span><a href="https://github.com/wei1212wei/chrome-store-asset-generator" target="_blank" rel="noopener">GitHub Source</a> · <a href="https://wei1212wei.github.io/?lang=en">All 22 Free Tools</a></span>
+    </footer>
+  </div>
+
+  <script type="module">
+    import { ICON_SIZES, TILE_SPECS, buildManifestIconsJson, computeContainRect, buildStoreZip } from './assets.js';
+
+    const $ = (id) => document.getElementById(id);
+    let uploadedLogoImg = null;
+    let uploadedShotImg = null;
+    const iconCanvases = new Map();
+
+    Object.values(TILE_SPECS).forEach((s) => {
+      const opt = document.createElement('option');
+      opt.value = s.id;
+      opt.textContent = s.label;
+      $('tileSpec').appendChild(opt);
+    });
+
+    // Build 4 icon cards
+    const grid = $('iconGrid');
+    ICON_SIZES.forEach((sz) => {
+      const card = document.createElement('div');
+      card.className = 'icon-card';
+      const cv = document.createElement('canvas');
+      cv.width = sz;
+      cv.height = sz;
+      cv.style.width = `${Math.max(sz, 48)}px`;
+      cv.style.height = `${Math.max(sz, 48)}px`;
+      cv.style.imageRendering = sz <= 32 ? 'pixelated' : 'auto';
+      iconCanvases.set(sz, cv);
+
+      const lbl = document.createElement('div');
+      lbl.style.cssText = 'font-size:12px;font-weight:700;color:#cbd5e1;';
+      lbl.textContent = `${sz} × ${sz} px`;
+
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'btn btn-outline';
+      btn.style.padding = '5px 9px';
+      btn.style.fontSize = '11.5px';
+      btn.textContent = `icon${sz}.png`;
+      btn.addEventListener('click', () => downloadCanvas(cv, `icon${sz}.png`, 'image/png'));
+
+      card.append(cv, lbl, btn);
+      grid.appendChild(card);
+    });
+
+    function roundRectPath(ctx, x, y, w, h, r) {
+      const rad = Math.min(r, w / 2, h / 2);
+      ctx.beginPath();
+      ctx.moveTo(x + rad, y);
+      ctx.arcTo(x + w, y, x + w, y + h, rad);
+      ctx.arcTo(x + w, y + h, x, y + h, rad);
+      ctx.arcTo(x, y + h, x, y, rad);
+      ctx.arcTo(x, y, x + w, y, rad);
+      ctx.closePath();
+    }
+
+    function renderIcons() {
+      const radiusPct = Number($('iconRadius').value) || 0;
+      $('radLbl').textContent = `${radiusPct}%`;
+      const bg = $('iconBg').value;
+      const fg = $('iconFg').value;
+      const txt = ($('iconText').value || 'EX').toUpperCase();
+
+      ICON_SIZES.forEach((sz) => {
+        const cv = iconCanvases.get(sz);
+        const ctx = cv.getContext('2d');
+        ctx.clearRect(0, 0, sz, sz);
+        ctx.save();
+        roundRectPath(ctx, 0, 0, sz, sz, (sz * radiusPct) / 100);
+        ctx.clip();
+
+        if (uploadedLogoImg) {
+          ctx.fillStyle = bg;
+          ctx.fillRect(0, 0, sz, sz);
+          const rect = computeContainRect(uploadedLogoImg.naturalWidth, uploadedLogoImg.naturalHeight, 0, 0, sz, sz);
+          ctx.drawImage(uploadedLogoImg, rect.x, rect.y, rect.w, rect.h);
+        } else {
+          ctx.fillStyle = bg;
+          ctx.fillRect(0, 0, sz, sz);
+          ctx.fillStyle = fg;
+          ctx.font = `900 ${Math.round(sz * (txt.length > 2 ? 0.38 : 0.48))}px -apple-system,Segoe UI,sans-serif`;
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(txt, sz / 2, sz / 2 + sz * 0.03);
+        }
+        ctx.restore();
+      });
+
+      $('manifestOut').textContent = buildManifestIconsJson($('folderPrefix').value);
+    }
+
+    function renderTile() {
+      const spec = TILE_SPECS[$('tileSpec').value] || TILE_SPECS.screenshot_1280;
+      const cv = $('tileCanvas');
+      cv.width = spec.width;
+      cv.height = spec.height;
+      $('dimBadge').textContent = `${spec.width} × ${spec.height}`;
+
+      const ctx = cv.getContext('2d');
+      // Always paint 100% opaque background first (no alpha transparency!)
+      const grad = ctx.createLinearGradient(0, 0, spec.width, spec.height);
+      grad.addColorStop(0, $('gradA').value);
+      grad.addColorStop(1, $('gradB').value);
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, spec.width, spec.height);
+
+      // Accent top bar
+      ctx.fillStyle = '#14b8a6';
+      ctx.fillRect(0, 0, spec.width, Math.max(6, Math.round(spec.height * 0.012)));
+
+      const isCompact = spec.width < 600;
+      const isWide = spec.width / spec.height > 2.0;
+      const title = $('tileTitle').value || 'Chrome Extension';
+      const sub = $('tileSub').value || '';
+
+      if (isWide) {
+        // Marquee 1400x560: left copy, right framed mockup/screenshot
+        ctx.fillStyle = '#ffffff';
+        ctx.font = '900 54px -apple-system,Segoe UI,sans-serif';
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'top';
+        ctx.fillText(title.slice(0, 32), 68, 160, 620);
+        ctx.fillStyle = '#99f6e4';
+        ctx.font = '600 26px -apple-system,Segoe UI,sans-serif';
+        ctx.fillText(sub.slice(0, 56), 68, 240, 620);
+        drawMockupBox(ctx, 740, 74, 592, 412);
+      } else if (isCompact) {
+        // Small Promo 440x280
+        ctx.fillStyle = '#ffffff';
+        ctx.font = '900 28px -apple-system,Segoe UI,sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'top';
+        ctx.fillText(title.slice(0, 28), spec.width / 2, 26, spec.width - 36);
+        ctx.fillStyle = '#99f6e4';
+        ctx.font = '600 14px -apple-system,Segoe UI,sans-serif';
+        ctx.fillText(sub.slice(0, 44), spec.width / 2, 64, spec.width - 36);
+        drawMockupBox(ctx, 46, 98, spec.width - 92, 156);
+      } else {
+        // 1280x800 or 640x400 Screenshot
+        const scale = spec.width / 1280;
+        ctx.fillStyle = '#ffffff';
+        ctx.font = `900 ${Math.round(48 * scale)}px -apple-system,Segoe UI,sans-serif`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'top';
+        ctx.fillText(title, spec.width / 2, Math.round(44 * scale), spec.width - Math.round(96 * scale));
+        ctx.fillStyle = '#99f6e4';
+        ctx.font = `600 ${Math.round(24 * scale)}px -apple-system,Segoe UI,sans-serif`;
+        ctx.fillText(sub, spec.width / 2, Math.round(108 * scale), spec.width - Math.round(96 * scale));
+        drawMockupBox(ctx, Math.round(88 * scale), Math.round(168 * scale), spec.width - Math.round(176 * scale), spec.height - Math.round(220 * scale));
+      }
+    }
+
+    function drawMockupBox(ctx, x, y, w, h) {
+      ctx.save();
+      roundRectPath(ctx, x, y, w, h, 14);
+      ctx.fillStyle = '#0f172a';
+      ctx.fill();
+      ctx.lineWidth = 3;
+      ctx.strokeStyle = '#334155';
+      ctx.stroke();
+      ctx.clip();
+
+      if (uploadedShotImg) {
+        const rect = computeContainRect(uploadedShotImg.naturalWidth, uploadedShotImg.naturalHeight, x + 10, y + 10, w - 20, h - 20);
+        ctx.drawImage(uploadedShotImg, rect.x, rect.y, rect.w, rect.h);
+      } else {
+        // Clean built-in browser window preview placeholder
+        const barH = Math.max(22, Math.round(h * 0.08));
+        ctx.fillStyle = '#1e293b';
+        ctx.fillRect(x, y, w, barH);
+        ['#f43f5e', '#f59e0b', '#10b981'].forEach((c, i) => {
+          ctx.beginPath();
+          ctx.arc(x + 18 + i * 16, y + barH / 2, 5, 0, Math.PI * 2);
+          ctx.fillStyle = c;
+          ctx.fill();
+        });
+        ctx.fillStyle = '#5eead4';
+        ctx.font = `800 ${Math.max(14, Math.round(w * 0.032))}px -apple-system,Segoe UI,sans-serif`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('Upload Your Raw Extension Screenshot (0 Uploads)', x + w / 2, y + barH + (h - barH) / 2);
+      }
+      ctx.restore();
+    }
+
+    function downloadCanvas(cv, filename, mime = 'image/png') {
+      const url = cv.toDataURL(mime, 0.94);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      a.click();
+    }
+
+    async function canvasToBytes(cv) {
+      return new Promise((resolve) => {
+        cv.toBlob(async (blob) => {
+          const buf = await blob.arrayBuffer();
+          resolve(new Uint8Array(buf));
+        }, 'image/png');
+      });
+    }
+
+    $('dlZipBtn').addEventListener('click', async () => {
+      const prefix = ($('folderPrefix').value || '').trim().replace(/^\/+|\/+$/g, '');
+      const entries = [];
+      for (const sz of ICON_SIZES) {
+        const bytes = await canvasToBytes(iconCanvases.get(sz));
+        entries.push({ name: prefix ? `${prefix}/icon${sz}.png` : `icon${sz}.png`, data: bytes });
+      }
+      entries.push({ name: 'manifest-icons.json', data: new TextEncoder().encode(buildManifestIconsJson(prefix)) });
+      const zipBytes = buildStoreZip(entries);
+      const blob = new Blob([zipBytes], { type: 'application/zip' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'cws-icons-pack.zip';
+      a.click();
+      URL.revokeObjectURL(a.href);
+      $('zipStatus').textContent = `Downloaded cws-icons-pack.zip (${zipBytes.length.toLocaleString()} bytes, 5 files)!`;
+    });
+
+    $('iconFile').addEventListener('change', (e) => {
+      const f = e.target.files?.[0];
+      if (!f) return;
+      const img = new Image();
+      img.onload = () => { uploadedLogoImg = img; renderIcons(); };
+      img.src = URL.createObjectURL(f);
+    });
+    $('clearLogoBtn').addEventListener('click', () => { uploadedLogoImg = null; $('iconFile').value = ''; renderIcons(); });
+
+    $('shotFile').addEventListener('change', (e) => {
+      const f = e.target.files?.[0];
+      if (!f) return;
+      const img = new Image();
+      img.onload = () => { uploadedShotImg = img; renderTile(); };
+      img.src = URL.createObjectURL(f);
+    });
+
+    ['iconText', 'iconBg', 'iconFg', 'iconRadius', 'folderPrefix'].forEach((id) => $(id).addEventListener('input', renderIcons));
+    ['tileSpec', 'tileTitle', 'tileSub', 'gradA', 'gradB'].forEach((id) => $(id).addEventListener(id === 'tileSpec' ? 'change' : 'input', renderTile));
+
+    $('dlTileJpgBtn').addEventListener('click', () => {
+      const spec = TILE_SPECS[$('tileSpec').value] || TILE_SPECS.screenshot_1280;
+      downloadCanvas($('tileCanvas'), spec.filename, 'image/jpeg');
+    });
+    $('dlTilePngBtn').addEventListener('click', () => {
+      const spec = TILE_SPECS[$('tileSpec').value] || TILE_SPECS.screenshot_1280;
+      downloadCanvas($('tileCanvas'), spec.filename.replace(/\.jpg$/, '.png'), 'image/png');
+    });
+
+    $('copyManifestBtn').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText($('manifestOut').textContent);
+        $('copyManStatus').textContent = 'Copied!';
+      } catch {
+        $('copyManStatus').textContent = 'Copy manually.';
+      }
+      setTimeout(() => { $('copyManStatus').textContent = ''; }, 2000);
+    });
+
+    $('tabIcons').addEventListener('click', () => {
+      $('panelIcons').classList.remove('hidden');
+      $('panelTiles').classList.add('hidden');
+      $('tabIcons').classList.add('active');
+      $('tabTiles').classList.remove('active');
+    });
+    $('tabTiles').addEventListener('click', () => {
+      $('panelIcons').classList.add('hidden');
+      $('panelTiles').classList.remove('hidden');
+      $('tabIcons').classList.remove('active');
+      $('tabTiles').classList.add('active');
+      renderTile();
+    });
+
+    renderIcons();
+    renderTile();
+  </script>
+</body>
+</html>
